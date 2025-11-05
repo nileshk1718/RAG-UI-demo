@@ -1,0 +1,29 @@
+<div class="chat-container">
+  <h2>RAG Chatbot</h2>
+
+  <div #chatWindow class="chat-window">
+    @for (msg of messages; track $index) {
+      <div class="message" [class.user]="msg.sender === 'user'" [class.bot]="msg.sender === 'bot'">
+        <div class="bubble">{{ msg.text }}</div>
+      </div>
+    }
+
+    @if (loading) {
+      <div class="message bot">
+        <div class="bubble typing">...</div>
+      </div>
+    }
+  </div>
+
+  <form (ngSubmit)="sendMessage()" class="input-area">
+    <input
+      type="text"
+      [(ngModel)]="userInput"
+      name="userInput"
+      placeholder="Ask something..."
+      autocomplete="off"
+      required
+    />
+    <button type="submit" [disabled]="loading || !userInput.trim()">Send</button>
+  </form>
+</div>
